@@ -1,0 +1,14 @@
+{
+  "name": "takar-trade-assurance",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "description": "Takar trade-assurance: split out of https://github.com/PugarHuda/takar",
+  "scripts": {
+    "test": "node lib/trade.test.mjs"
+  },
+  "dependencies": {
+    "ethers": "^6.13.0"
+  }
+}

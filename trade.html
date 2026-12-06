@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Trade Assurance case</title>
+<meta name="description" content="A buyer and a supplier disagree on whether payment conditions are met. Independent Telegraph miners check the evidence, and an on-chain panel with an outside seat decides pay, hold or review, with every receipt.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Barlow+Semi+Condensed:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root { --paper:#EEF1EF; --sheet:#F8FAF9; --ink:#17222B; --muted:#55656F; --rule:#8FA6B5; --rule-soft:#D3DDE2; --accent:#9A6A00; --bad:#B33A2E; --ok:#2E7D4F; --warn:#8A5A00; --link:#1F5C8A; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --paper:#121A1F; --sheet:#1B252B; --ink:#E3EAEE; --muted:#9AABB5; --rule:#4F6573; --rule-soft:#2C3A42; --accent:#E0B341; --bad:#E3705F; --ok:#6CC28F; --warn:#E0B341; --link:#7FB6E0; } }
+:root[data-theme="dark"] { --paper:#121A1F; --sheet:#1B252B; --ink:#E3EAEE; --muted:#9AABB5; --rule:#4F6573; --rule-soft:#2C3A42; --accent:#E0B341; --bad:#E3705F; --ok:#6CC28F; --warn:#E0B341; --link:#7FB6E0; }
+* { box-sizing: border-box; }
+blockquote { margin:.5rem 0; padding:.25rem 0 .25rem .9rem; border-left:3px solid var(--rule); color:var(--muted); max-width:70ch; }
+body { margin:0; background:var(--paper); color:var(--ink); font:400 1rem/1.55 "Atkinson Hyperlegible", system-ui, sans-serif; }
+a { color:var(--link); text-underline-offset:2px; overflow-wrap:anywhere; }
+.wrap { max-width:980px; margin:0 auto; padding:0 16px 48px; }
+h1, h2, h3 { font-family:"Barlow Semi Condensed", system-ui, sans-serif; line-height:1.2; }
+h1 { font-size:2.2rem; margin:28px 0 6px; }
+h2 { font-size:1.5rem; margin:30px 0 6px; }
+h3 { font-size:1.15rem; margin:14px 0 4px; }
+.lede, .note { color:var(--muted); max-width:72ch; }
+.note { font-size:.92rem; }
+section { background:var(--sheet); border:1px solid var(--rule-soft); border-radius:8px; padding:4px 20px 18px; margin-top:18px; }
+.grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(240px, 1fr)); gap:12px; }
+.grid > div { min-width:0; border-top:3px solid var(--rule-soft); padding-top:6px; }
+ol.time { list-style:none; padding:0; margin:0; }
+ol.time > li { border-left:3px solid var(--rule); padding:4px 0 14px 16px; position:relative; }
+ol.time > li::before { content:""; position:absolute; left:-7px; top:10px; width:11px; height:11px; border-radius:50%; background:var(--rule); }
+.tag { font:700 .85rem "Barlow Semi Condensed", sans-serif; letter-spacing:.04em; text-transform:uppercase; padding:1px 7px; border-radius:4px; border:1px solid currentColor; }
+.pay, .pass, .partial { color:var(--ok); } .refund, .fail { color:var(--bad); } .hold, .review { color:var(--warn); }
+.when { color:var(--muted); font-size:.88rem; }
+table { border-collapse:collapse; font-size:.9rem; width:100%; }
+th, td { border-bottom:1px solid var(--rule-soft); padding:5px 8px; text-align:left; vertical-align:top; }
+th { font-family:"Barlow Semi Condensed", sans-serif; }
+.scroll { overflow-x:auto; }
+code { font-size:.85rem; overflow-wrap:anywhere; }
+</style>
+<link rel="stylesheet" href="site.css">
+<style>:root { --bar-max: 980px; --bar-pad: 16px; }</style>
+</head>
+<body class="plain">
+<div class="sitebar">
+  <a class="brand" href="./" aria-label="Takar home"><svg viewBox="0 0 26 26" aria-hidden="true"><rect width="26" height="26" rx="6" fill="currentColor"/><rect x="4" y="16" width="18" height="4" rx="1" fill="#C9962B"/><rect x="11.5" y="5" width="3" height="11" style="fill:var(--paper)"/></svg>Takar</a>
+  <nav aria-label="Main"><a href="board.html">Board</a><a href="trade.html" aria-current="page">Trade Assurance</a><a href="desks.html">Chain desks</a><a href="goldrush.html">Gold Rush dossiers</a><a href="network.html">Network check</a><a href="verify.html">Verify it yourself</a><a href="videos.html">Videos</a><a href="https://github.com/PugarHuda/takar">GitHub</a></nav>
+</div>
+
+<main class="wrap">
+  <h1>Who gets paid when buyer and supplier disagree</h1>
+  <p class="lede">A Trade Assurance-style order settled on Takar Settle. The buyer's payment sits in a contract. The supplier is paid only when independent specialists, bought through Telegraph, agree that the conditions are met. When they disagree, nothing moves until someone looks. Once either party disputes, the decision needs an outside seat held by another team (Praman) to back it.</p>
+  <p class="note">The order is illustrative: the supplier is not a real company, and the amount is test USDC scaled 1:12,400. The ship, its AIS positions, the miners, every paid answer, the escrow and the bonds are real, on Ethereum Sepolia testnet.</p>
+  <p class="note">Walkthrough video (4 min): <a href="media/takar-trade-assurance.mp4">watch</a> · <a href="videos.html">all videos</a></p>
+
+  <section aria-labelledby="rules-h">
+    <h2 id="rules-h">The conditions, and who checks them</h2>
+    <div class="grid">
+      <div><h3>Ship arrived</h3><p class="note">Two vessel miners on different operators (Quay, a terrestrial AIS network; VesselWire, Fintraffic Digitraffic) both put the named ship berthed at the destination port: within 1.5 km, under 1 knot, a reading under 60 minutes old. <b>Arrival alone never pays.</b> It proves the ship is in port, not that the goods were delivered or accepted. From 27 Nov the port's own record must agree as well (Portnet arrival and departure times via Digitraffic, declared by the ship's agent and the port): two AIS relays are still one broadcast from the ship, so spoofed AIS alone cannot pay. With a delivery date in the terms, a late arrival goes to the panel, or, when the terms also set a penalty per day (TakarSettle5), settles at once as a split: the supplier is paid less the penalty and the rest goes back to the buyer.</p></div>
+      <div><h3>Goods accepted</h3><p class="note">The buyer's goods-received note is the acceptance record. Two reconcile miners on different operators compare the supplier's invoice with the purchase order and that note. In the quantity case, Praman's own three-way reconciliation must land on the same shortfall.</p></div>
+      <div><h3>Supplier clear</h3><p class="note">Two sanctions-screening miners on different operators agree, and Praman's own OFAC SDN screen lands the same way.</p></div>
+    </div>
+    <p class="note"><b class="pay">Pay</b> when everything passes. <b class="hold">Hold</b> while both vessel miners and the port's own record agree the ship is not in port. <b class="review">Review</b> when any pair disagrees or an answer is unusable: nothing is proposed. <b class="partial">Partial</b> (quantity case) pays for the accepted units only, when both miners and Praman agree on the shortfall; the rest goes back to the buyer. <b class="refund">Refund</b> when nothing can be paid. A proposal opens a 10-minute dispute window only after two of the three resolvers back the same decision on the same evidence. A party disputes by posting a 0.5 USDC bond, lost to the other side if the payout it disputed stands. Once a party has disputed, a decision needs Praman's seat: on TakarSettle5 (case 2) the contract itself requires all three resolvers after any dispute; on the older TakarSettle4 (case 1) that is Takar's policy (its second key steps aside), and the contract requires all three only after both parties dispute.</p>
+  </section>
+
+  <div id="cases"><section><p class="note">Loading the cases…</p></section></div>
+
+  <section aria-labelledby="sol-h">
+    <h2 id="sol-h">The same decisions, paid on Solana</h2>
+    <p class="note">A Solana program on devnet, <a href="https://explorer.solana.com/address/9TB4j4rce2Tk2PZy8XVajaZxAsqxCW3hJKqPhroSzD9k?cluster=devnet">takar_escrow 9TB4…zD9k</a>, holds the buyer's SPL test-USDC in a vault it owns, not in a Takar wallet. A settlement can only pay the deal's supplier and buyer, only in amounts that add up to the deposit, and only when 2 of the deal's 3 attestors sign it; each settlement names the Sepolia transaction it mirrors, and nothing is asked of the program until the Sepolia contract has settled. If nobody settles by the deadline, the buyer takes the deposit back. The program refused one attestor alone, payouts that did not add up, and a non-attestor signer (tried on a live deal). The decision itself stays with the panel on Sepolia. Code: <a href="https://github.com/PugarHuda/takar/blob/main/solana/programs/takar_escrow/src/lib.rs">the program</a>, <a href="https://github.com/PugarHuda/takar/blob/main/solana/escrow.mjs">solana/escrow.mjs</a>. The first version of this leg (27 Nov) was custodial, a Takar key paying with a memo; its transfers stay in <a href="receipts/solana/log.jsonl">receipts/solana/log.jsonl</a>.</p>
+    <div class="scroll" id="solana"><p class="note">Loading…</p></div>
+  </section>
+
+  <section aria-labelledby="tf-h">
+    <h2 id="tf-h">In trade-finance terms</h2>
+    <div class="grid">
+      <div><h3>Like a letter of credit, checked by machines</h3><p class="note">Under a documentary credit (ICC UCP 600, art. 14) a bank pays on documents that comply on their face, and a discrepancy stops payment until it is resolved or waived (art. 16). Takar works the same way with independent checkers in place of one bank: the parties' signed documents, the port's record and the miners' answers are the documents, a disagreement between them is a discrepancy (REVIEW), and the panel with an outside seat is who may waive it. Unlike a bank's examination, every check here has a public receipt and can be re-decided by anyone from the case file.</p></div>
+      <div><h3>Where delivery happens (Incoterms 2020)</h3><p class="note">These orders are DAP Helsinki West Harbour: the seller delivers when the goods arrive at the named place, ready for unloading. Delivery under the Incoterm is not the same as the buyer accepting the goods, and payment here is tied to acceptance (the buyer's signed goods-received note), which is why arrival alone never pays. Under FOB or FCA the arrival check would move to the port of loading; the rest of the rules stay the same.</p></div>
+      <div><h3>What is not covered yet</h3><p class="note">Quality inspection (a third-party inspection certificate would be one more signed document), electronic bills of lading (DCSA eBL) as the title document, and claims after acceptance. Takar's panel decides payment, not liability: it does not replace a court or an arbitration clause.</p></div>
+    </div>
+  </section>
+
+  <section aria-labelledby="src-h">
+    <h2 id="src-h">Check it yourself</h2>
+    <p class="note">Case 1 and the HOLD order (deal 2) contract: <a href="https://sepolia.etherscan.io/address/0x310275e6D66818E068245326bB9e398822304248">TakarSettle4 0x3102…4304</a> (pay or refund). Case 2 contract: <a href="https://sepolia.etherscan.io/address/0xa6D0482cBF29FE43fB644F33f7a020766AF4A42B">TakarSettle5 0xa6D0…A42B</a> (split settlement; any dispute requires all three resolvers). Both are verified on Sourcify. Resolvers on both: Takar's agent, Takar's server key, and Praman (0x9802…4466). Every paid answer has a signal hash that resolves on the Telegraph node at <code>/engine/v1/signal/&lt;hash&gt;</code>. Raw records: <a href="receipts/trade-assurance/log.jsonl">log.jsonl</a>. Code: <a href="https://github.com/PugarHuda/takar/blob/main/scripts/trade-assurance.mjs">scripts/trade-assurance.mjs</a> and <a href="https://github.com/PugarHuda/takar/blob/main/onchain/src/TakarSettle5.sol">TakarSettle5.sol</a>; rules tested in <code>lib/trade.test.mjs</code> and <code>onchain/test/TakarSettle5.t.sol</code>.</p>
+  </section>
+</main>
+
+<script>
+const NODE = "https://devnode.telegraphprotocol.com/engine/v1/signal/";
+const V4 = "0x310275e6D66818E068245326bB9e398822304248";
+const V6 = "0x789844606ca3c8693E2cEbf2e1B065314F1E8013";
+const VER = (k) => (k.startsWith(V4.toLowerCase()) ? 4 : k.startsWith(V6.toLowerCase()) ? 6 : 5);
+const SHOWN = [V4, "0xa6D0482cBF29FE43fB644F33f7a020766AF4A42B", V6].map((a) => a.toLowerCase()); // the first v5 (0xa72A…) required all three only after both parties disputed; replaced before use
+const HASH = /^0x[0-9a-fA-F]{64}$/;
+const tx = (h) => HASH.test(h ?? "") ? `<a href="https://sepolia.etherscan.io/tx/${h}">${h.slice(0, 10)}…</a>` : "";
+const sig = (h) => HASH.test(h ?? "") ? `<a href="${NODE}${h}">${h.slice(0, 10)}…</a>` : "none";
+const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const when = (t) => new Date(t).toISOString().replace("T", " ").slice(0, 16) + " UTC";
+const tag = (k) => `<span class="tag ${esc(k)}">${esc(k)}</span>`;
+const usdc = (micro) => (Number(micro) / 1e6).toFixed(2);
+const WHO = { "panel-propose": "Review goes to the panel", open: "Buyer locks the payment", hold: "Evidence round", review: "Evidence round", propose: "Evidence round", second: "Takar's second key backs it", declined: "Takar's second key declines", "awaiting-independent": "Waiting for the outside seat", "independent-second": "Praman's seat backs it", sign: "A party signs its document", arrival: "Arrival recorded on chain", "arrival-check": "Arrival check", confirm: "The buyer confirms receipt", release: "Released after the buyer's window", dispute: "Dispute", finalize: "Settled" };
+
+function round(r) {
+  const v = r.vessel.map((x) => `<tr><td>Ship arrived</td><td>${esc(x.miner)}</td><td>${esc(x.berth.state)}${x.berth.km != null ? `, ${x.berth.km} km from the berth, ${x.berth.knots} kn` : x.berth.why ? `: ${esc(x.berth.why)}` : ""}</td><td>${sig(x.signal)}</td></tr>`);
+  const i = r.invoice.map((x) => `<tr><td>Goods accepted</td><td>${esc(x.miner)}</td><td>${x.result ? `reconciled = ${esc(x.result.reconciled)}${x.result.discrepancy != null ? `, discrepancy ${esc(x.result.discrepancy)}` : ""}: ${esc(x.result.explanation)}` : esc(x.error)}</td><td>${sig(x.signal)}</td></tr>`);
+  if (r.reconcile) i.push(`<tr><td>Goods accepted</td><td>Praman (MCP)</td><td>${r.reconcile.error ? esc(r.reconcile.error) : `three-way reconciliation: billed ${esc(r.reconcile.details?.billed_qty)}, accepted ${esc(r.reconcile.details?.accepted_qty)}, shortfall USD ${esc(r.reconcile.details?.delta_total)}`}</td><td>-</td></tr>`);
+  const s = r.sanctions.screens.map((x) => `<tr><td>Supplier clear</td><td>${esc(x.miner)}</td><td>matched = ${esc(x.matched)}</td><td>${sig(x.signal)}</td></tr>`);
+  const p = r.sanctions.praman;
+  s.push(`<tr><td>Supplier clear</td><td>Praman (MCP)</td><td>${p.error ? esc(p.error) : `matched = ${esc(p.matched)}, SDN list loaded ${esc(p.sdn_last_loaded)}`}</td><td>-</td></tr>`);
+  const c = r.sanctions.cachet;
+  if (c) s.push(`<tr><td>Supplier clear</td><td>Cachet ${esc(c.miner)}</td><td>${c.error ? esc(c.error) : `matched = ${esc(c.matched)}${c.lists?.length ? `; lists: ${esc(c.lists.join(", "))}` : ""}`}</td><td>${sig(c.signal)}</td></tr>`);
+  // Rounds from 27 Nov on also carry the port's own record and the supplier's registered identity.
+  if (r.port) v.push(`<tr><td>Ship arrived</td><td>Port record (Portnet, <a href="${esc(r.port.source ?? "https://meri.digitraffic.fi")}">Digitraffic</a>)</td><td>${esc(r.port.state)}${r.port.ata ? `: arrived ${esc(r.port.ata)}, berth ${esc(r.port.berth)}` : r.port.lastAtd ? `: departed ${esc(r.port.lastAtd)}${r.port.nextEta ? `, next arrival expected ${esc(r.port.nextEta)}` : ""}` : r.port.why ? `: ${esc(r.port.why)}` : ""}. Declared by the ship's agent and the port, not the ship's AIS.</td><td>-</td></tr>`);
+  if (r.documents) i.unshift(`<tr><td>Goods accepted</td><td>Signed documents</td><td>${esc(r.documents.state)}${r.documents.state === "signed" ? `: the buyer's note (${esc(r.documents.acceptedUnits)} of ${esc(r.documents.invoicedUnits)} units accepted) and the supplier's invoice, both signatures checked against the deal's parties` : r.documents.why ? `: ${esc(r.documents.why)}` : ""}</td><td>-</td></tr>`);
+  if (r.inspection && r.inspection.state !== "not required") i.push(`<tr><td>Goods accepted</td><td>Inspection certificate</td><td>${esc(r.inspection.state)}${r.inspection.passed != null ? `: ${esc(r.inspection.passed)} of ${esc(r.inspection.inspected)} units passed (${esc(r.inspection.standard)})` : r.inspection.why ? `: ${esc(r.inspection.why)}` : ""}</td><td>-</td></tr>`);
+  if (r.countersign) v.push(`<tr><td>Shipment report</td><td><a href="${esc(r.countersign.url)}">Countersign</a> (another team)</td><td>${esc(r.countersign.state)}${r.countersign.label ? ` (${esc(r.countersign.label)})` : ""}${r.countersign.why ? `: ${esc(r.countersign.why)}` : ""}${r.countersign.valid ? "; digest and signature checked by Takar" : ""}</td><td>-</td></tr>`);
+  if (r.identity) s.push(`<tr><td>Supplier identity</td><td>${esc(r.identity.miner)}</td><td>${esc(r.identity.state)}${r.identity.lei ? `: ${esc(r.identity.legal_name)}, LEI ${esc(r.identity.lei)}` : r.identity.why ? `: ${esc(r.identity.why)}` : ""}</td><td>${sig(r.identity.signal)}</td></tr>`);
+  const extra = [r.oneBroadcast ? "both vessel miners returned the same position fix: one AIS message relayed twice, so the port's own record decides with them" : "", r.checks.late ? `delivered ${r.checks.late} h after the agreed date` : ""].filter(Boolean);
+  return `<p>${tag(r.decision)} ${esc(r.why)}${r.payout != null && r.decision !== "hold" && r.decision !== "review" ? ` · proposed payout to the supplier: <b>${usdc(r.payout)} USDC</b>` : ""}</p>${extra.length ? `<p class="note">${esc(extra.join(" · "))}</p>` : ""}
+    <p class="note">Ship ${r.checks.arrival === "fail" ? '<span class="tag hold">not in port</span>' : r.checks.arrival === "pass" ? '<span class="tag pass">in port</span>' : tag(r.checks.arrival)} Goods ${tag(r.checks.invoice)} Supplier ${tag(r.checks.sanctions)} · goods-received note used: “${esc(r.ledger)}”</p>
+    <div class="scroll"><table><tr><th>Check</th><th>Miner</th><th>Answer</th><th>Signal</th></tr>${[...v, ...i, ...s].join("")}</table></div>`;
+}
+
+(async () => {
+  const rows = (await fetch("receipts/trade-assurance/log.jsonl", { cache: "no-store" }).then((r) => r.text())).split("\n").filter(Boolean).map((l) => JSON.parse(l));
+  const cases = new Map();
+  for (const r of rows) {
+    if (r.action === "setup" || r.action === "deploy") continue;
+    const c = (r.contract ?? V4).toLowerCase();
+    if (!SHOWN.includes(c)) continue;
+    const k = `${c}:${r.id}`;
+    if (!cases.has(k)) cases.set(k, []);
+    cases.get(k).push(r);
+  }
+  const html = [];
+  let n = 0;
+  for (const [k, steps] of cases) {
+    const open = steps.find((r) => r.action === "open");
+    if (!open) continue;
+    n++;
+    const t = open.terms;
+    const title = t.qty ? `Case ${n}: the supplier says it delivered everything, the buyer accepted ${t.qty.accepted} of ${t.qty.billed}` : `Case ${n}: did the shipment arrive, and was it accepted?`;
+    const out = [];
+    for (const r of steps) {
+      let body = "";
+      if (r.file) { try { body = round(await fetch(r.file, { cache: "no-store" }).then((x) => x.json())); } catch { body = `<p class="note">Evidence file ${esc(r.file)}</p>`; } }
+      if (r.action === "open") body = `<p>${esc(t.order)}. ${usdc(1e6)} test USDC locked in the contract. ${tx(r.tx)}</p>`;
+      if (r.action === "propose") body += `<p>A resolver proposed ${tag(r.decision)}${r.payout != null ? ` (${usdc(r.payout)} USDC to the supplier)` : ""} on ${r.signals.length} signals. ${tx(r.tx)}</p>`;
+      if (r.action === "panel-propose") body = `<p>Takar proposed ${tag(r.decision)} on the ${r.signals.length} signals of the evidence round above, with its reason in the open:</p><blockquote>${esc(r.reason)}</blockquote><p>Takar's second key does not back its own review call, so the dispute window opens only if Praman's seat agrees after its own check. ${tx(r.tx)}</p>`;
+      if (r.action === "second") body =`<p>Re-read every signal on the node, then backed the same decision. Dispute window open. ${tx(r.tx)}</p>`;
+      if (r.action === "declined") body = `<p>${esc(r.declined)}</p>`;
+      if (r.action === "awaiting-independent") body = r.note ? `<p>Takar's second key was not on the machine that ran this round, so instead of it the proposal waits for Praman's seat. The contract requires ${r.required} of 3 approvals.</p>` : steps.some((s) => s.action === "dispute")
+        ? `<p>The deal is contested, so the decision needs Praman's seat to back it after its own check. The contract requires ${r.required} of 3 approvals${r.required === 3 ? " (on TakarSettle5 any dispute makes all three required); both Takar seats have backed it" : ""}.</p>`
+        : `<p>This is a review call, so Takar's second key steps aside. The contract requires ${r.required} of 3 approvals: Takar's proposal plus Praman's seat, after its own check.</p>`;
+      if (r.action === "dispute") body = `<p>The ${esc(r.by)} disputed and posted the bond${r.reason ? `: “${esc(r.reason)}”` : ""}. The proposal is cleared and cannot be proposed again on the same evidence. ${tx(r.tx)}</p>`;
+      if (r.action === "arrival") body = `<p>Both vessel miners and the port's own record put the ship in port${r.ata ? ` (port arrival ${esc(r.ata)})` : ""}, so both Takar seats recorded arrival on TakarSettle6 on the same ${r.signals.length} signals. The buyer has until ${esc(r.windowEnds)} to confirm or object; if it stays silent, anyone may release the payment (automatic confirmation). ${tx(r.tx)} ${tx(r.tx2)}</p>`;
+      if (r.action === "arrival-check") body = `<p>Arrival not recorded: the checks say <b>${esc(r.arrival)}</b>. <a href="${esc(r.file)}">Evidence</a></p>`;
+      if (r.action === "confirm") body = `<p>The buyer confirmed receipt with its own wallet, and the supplier was paid <b>${usdc(r.toSupplier)} USDC</b> at once. ${tx(r.tx)}</p>`;
+      if (r.action === "release") body = `<p>The buyer neither confirmed nor objected within its window, so the payment was released to the supplier: <b>${usdc(r.toSupplier)} USDC</b>${r.by ? ` (by the ${esc(r.by)})` : ""}. ${tx(r.tx)}</p>`;
+      if (r.action === "sign") body = `<p>${r.doc === "grn" ? "The buyer signed its goods-received note" : "The supplier signed its invoice"} with its own wallet (${esc(r.signer.slice(0, 6))}…${esc(r.signer.slice(-4))}), as EIP-712 typed data bound to this deal and contract. Every later round checks the signature against the deal's ${r.doc === "grn" ? "payer" : "payee"} on chain, and the miners reconcile the buyer's signed note, not text Takar wrote. <a href="${esc(r.file)}">Signed document</a></p>`;
+      if (r.action === "sign" && r.doc === "inspection") body = `<p>The inspector named in the terms (${esc(r.signer.slice(0, 6))}…${esc(r.signer.slice(-4))}) signed its quality certificate, as EIP-712 typed data bound to this deal. Payment needs every inspected unit to pass; a failed certificate goes to the panel. <a href="${esc(r.file)}">Signed certificate</a></p>`;
+      if (r.action === "independent-second") body = `<p>Praman's resolver (${esc(r.by.slice(0, 6))}…${esc(r.by.slice(-4))}, run by another team) checked the evidence itself and backed the same decision. The approvals reached the contract's threshold and the dispute window opened. ${tx(r.tx)}</p>`;
+      if (r.action === "finalize") body = r.toSupplier != null ? `<p>Supplier received <b>${usdc(r.toSupplier)} USDC</b>, buyer refunded <b>${usdc(r.toBuyer)} USDC</b>${r.bond ? `; the ${esc(r.bond.from)}'s bond of <b>${usdc(r.bond.amount)} USDC</b> went to the ${esc(r.bond.to)}, because ${esc(r.bond.reason)}` : "; bonds returned or forfeited per the contract"}. ${tx(r.tx)}</p>` : `<p>${r.met ? "Supplier paid" : "Buyer refunded"}. ${tx(r.tx)}</p>`;
+      out.push(`<li><h3>${esc(WHO[r.action] ?? r.action)}</h3><div class="when">${when(r.at)}</div>${body}</li>`);
+    }
+    html.push(`<section><h2>${esc(title)}</h2><p class="note">Supplier: ${esc(t.supplier)}. Ship: ${esc(t.vessel)}, to ${esc(t.port)}. Invoice: “${esc(t.invoice)}”. Terms on chain: “${esc(t.text)}”</p><p class="note">Case file, with every round re-decided from its stored answers: <a href="receipts/trade-assurance/case-v${VER(k)}-${k.split(":")[1]}.md">Markdown</a> · <a href="receipts/trade-assurance/case-v${VER(k)}-${k.split(":")[1]}.json">JSON</a></p><ol class="time">${out.join("")}</ol></section>`);
+  }
+  document.getElementById("cases").innerHTML = html.join("") || "<section><p>No cases yet.</p></section>";
+  // Solana leg: one row per case, lock and settlement with their devnet transactions.
+  const sol = await fetch("receipts/solana/escrow-log.jsonl", { cache: "no-store" }).then((r) => (r.ok ? r.text() : "")).catch(() => "");
+  const srows = sol.split("\n").filter(Boolean).map((l) => JSON.parse(l)).filter((r) => r.case);
+  const ex = (s) => `<a href="https://explorer.solana.com/tx/${esc(s)}?cluster=devnet">${esc(s.slice(0, 8))}…</a>`;
+  const byCase = [...new Set(srows.map((r) => r.case))].map((c) => {
+    const lock = srows.find((r) => r.case === c && r.action === "open"), st = srows.find((r) => r.case === c && r.action === "settle");
+    return `<tr><td><a href="receipts/trade-assurance/case-${esc(c)}.md">${esc(c)}</a></td><td>${lock ? `${usdc(lock.amount)} in the program's vault ${ex(lock.sig)}` : "-"}</td><td>${st ? `supplier <b>${usdc(st.toSupplier)}</b>, buyer <b>${usdc(st.toBuyer)}</b>, ${esc(st.attestors)} of 3 attestors ${ex(st.sig)}` : "waiting for the Sepolia settlement"}</td><td>${st ? tx(st.sepoliaTx) : "-"}</td></tr>`;
+  });
+  document.getElementById("solana").innerHTML = byCase.length ? `<table><tr><th>Case</th><th>Locked on Solana</th><th>Paid by the program</th><th>Sepolia settlement it mirrors</th></tr>${byCase.join("")}</table>` : `<p class="note">No Solana leg yet.</p>`;
+})().catch((e) => { document.getElementById("cases").innerHTML = `<section><p>Could not load the cases (${esc(e.message)}).</p></section>`; });
+</script>
+</body>
+</html>
