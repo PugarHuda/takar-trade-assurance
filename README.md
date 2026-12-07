@@ -12,7 +12,7 @@ Split out of the Takar repository (https://github.com/PugarHuda/takar), where it
 | Runner: open, check, panel, dispute, finalize | [`scripts/trade-assurance.mjs`](./scripts/trade-assurance.mjs) |
 | Contracts (panel, split + bond, buyer timing) | [`onchain/src/TakarSettle4.sol`](./onchain/src/TakarSettle4.sol), [`TakarSettle5.sol`](./onchain/src/TakarSettle5.sol), [`TakarSettle6.sol`](./onchain/src/TakarSettle6.sol) |
 | Solana devnet escrow, 2 of 3 attestors | [`solana/`](./solana) |
-| Keeper (permissionless finalize) | [`scripts/keeper.mjs`](./scripts/keeper.mjs), [`.github/workflows/keeper.yml`](./.github/workflows/keeper.yml) |
+| Keeper (permissionless finalize) | [`scripts/keeper.mjs`](./scripts/keeper.mjs), [`keeper.yml`](https://github.com/PugarHuda/takar/blob/main/.github/workflows/keeper.yml) (runs in the main repo) |
 | Case files: every round re-decided from stored answers | [`scripts/case-file.mjs`](./scripts/case-file.mjs), [`receipts/trade-assurance/`](./receipts/trade-assurance) |
 | Page | [`trade.html`](./trade.html) |
 

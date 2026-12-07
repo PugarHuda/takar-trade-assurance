@@ -1,0 +1,27 @@
+name: sync-from-takar
+# Copies this product's files from PugarHuda/takar (public) and keeps its tests green; pushes with this repo's own token.
+on:
+  schedule:
+    - cron: "23 */6 * * *"
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: { path: self }
+      - uses: actions/checkout@v4
+        with: { repository: PugarHuda/takar, path: takar }
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: node takar/scripts/split-product.mjs takar self trade-assurance
+      - run: cd self && npm install --silent && npm test
+      - run: |
+          cd self
+          git config user.name "takar-sync"
+          git config user.email "takar-sync@users.noreply.github.com"
+          git add -A
+          git commit -m "Sync from PugarHuda/takar" || exit 0
+          git push
